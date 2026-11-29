@@ -1,0 +1,78 @@
+/* Thème : modifier uniquement ce bloc pour changer l'apparence du site. */
+:root {
+  --couleur-fond: #fbfaf7;
+  --couleur-texte: #1d2330;
+  --couleur-discret: #4a5568;
+  --couleur-accent: #1f4e8c;
+  --police-texte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --espace: 1rem;
+  --largeur-texte: 44rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-family: var(--police-texte);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+header,
+main {
+  max-width: var(--largeur-texte);
+  margin-inline: auto;
+  padding: var(--espace);
+}
+
+.nom {
+  margin: 0;
+  color: var(--couleur-discret);
+  font-weight: 600;
+}
+
+h1 {
+  margin-block: var(--espace);
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.fil {
+  margin: 0;
+}
+
+.etape {
+  margin-block: var(--espace);
+  color: var(--couleur-discret);
+}
+
+.schema {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.schema li {
+  margin-block: 0.5rem;
+  padding: 0.6rem var(--espace);
+  border-left: 0.35rem solid var(--couleur-accent);
+}
+
+.schema li:nth-child(1) {
+  border-left-width: 0.2rem;
+}
+
+.schema li:nth-child(2) {
+  border-left-style: dashed;
+}
+
+.schema li:nth-child(3) {
+  border-left-width: 0.6rem;
+  border-left-style: double;
+}
