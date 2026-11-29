@@ -12,3 +12,12 @@ export function readSite() {
 export function readCss() {
   return readFileSync(`${siteDir}style.css`, 'utf8');
 }
+
+// Termes qui ne doivent apparaître nulle part : texte, alt, meta, commentaires.
+export const FORBIDDEN = [
+  'desjardins',
+  'bibliothèque de skills',
+  'gabarit',
+  'brewmaster-pro',
+  'memory-cortex/src',
+];

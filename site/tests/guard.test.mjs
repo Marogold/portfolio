@@ -1,15 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readSite } from './helpers.mjs';
-
-// Termes qui ne doivent apparaître nulle part : texte, alt, meta, commentaires.
-export const FORBIDDEN = [
-  'desjardins',
-  'bibliothèque de skills',
-  'gabarit',
-  'brewmaster-pro',
-  'memory-cortex/src',
-];
+import { readSite, FORBIDDEN } from './helpers.mjs';
 
 test('lang fr', () => {
   assert.match(readSite(), /<html[^>]*\slang="fr"/);
