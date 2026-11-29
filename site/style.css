@@ -76,3 +76,42 @@ h1 {
   border-left-width: 0.6rem;
   border-left-style: double;
 }
+
+h2 {
+  margin-block: calc(var(--espace) * 2.5) var(--espace);
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+h3 {
+  margin-block: 0 0.4rem;
+  font-size: 1.125rem;
+}
+
+article {
+  margin-block: var(--espace);
+  padding: var(--espace);
+  border: 0.15rem solid var(--couleur-discret);
+}
+
+article p {
+  margin-block: 0.4rem;
+}
+
+.note {
+  color: var(--couleur-discret);
+  font-size: 1rem;
+}
+
+a {
+  color: var(--couleur-accent);
+}
+
+a:focus-visible {
+  outline: 0.2rem solid var(--couleur-accent);
+  outline-offset: 0.15rem;
+}
+
+#limites ul {
+  padding-left: 1.25rem;
+}

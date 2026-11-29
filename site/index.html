@@ -23,6 +23,36 @@
       </ol>
       <p class="etape">Service métier : exécute</p>
     </section>
+
+    <section id="preuves">
+      <h2>Trois preuves</h2>
+      <article>
+        <h3>Un test de parité exécutable</h3>
+        <p>Une formule dupliquée avait divergé en silence : le sucre d'amorçage affiché était sous-estimé d'un facteur environ 4. Un test de parité relie maintenant les copies, et un exemple autonome se lance en une minute.</p>
+        <p><a href="https://github.com/Marogold/portfolio/blob/main/projects/brewno/exemple-test-parite/README.md">Voir l'exemple et son histoire</a></p>
+      </article>
+      <article>
+        <h3>Ne pas se fier à un vert qui ne teste pas ce qu'on croit</h3>
+        <p>Des tests E2E mockés ne voyaient pas l'authentification réelle, et un bug est passé en production. Deux suites distinctes, E2E mockés et E2E réels, remplacent désormais l'idée d'un seul vert rassurant.</p>
+        <p><a href="https://github.com/Marogold/portfolio/blob/main/projects/brewno/decisions.md#2-séparer-les-e2e-mockés-des-e2e-réels">Lire la décision et sa limite</a></p>
+      </article>
+      <article>
+        <h3>Le niveau 3 ne s'exécute jamais par la voix seule</h3>
+        <p>Annuler un brassin, supprimer une recette ou une session : l'IA peut seulement le proposer, un geste explicite à l'écran est requis. Des tests de politique et de barrière dédiés le vérifient.</p>
+        <p class="note">Code privé : décrit ici, pas publié.</p>
+      </article>
+    </section>
+
+    <section id="limites">
+      <h2>Limites assumées</h2>
+      <ul>
+        <li>Brewno n'a pas encore d'utilisateurs externes.</li>
+        <li>Le SAST est informatif et non bloquant.</li>
+        <li>Deux workflows sur 22 n'ont pas encore de bloc de permissions explicite.</li>
+        <li>Memory-Cortex est en développement.</li>
+        <li>Le code étant privé, les chiffres du dépôt sont des relevés de l'auteur, datés et produits par script, mais non vérifiables de l'extérieur.</li>
+      </ul>
+    </section>
   </main>
 </body>
 </html>
