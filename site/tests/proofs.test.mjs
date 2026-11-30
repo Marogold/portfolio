@@ -31,7 +31,7 @@ test('limites assumées reprises du README', () => {
     "Brewno n'a pas encore d'utilisateurs externes",
     'Le SAST est informatif et non bloquant',
     "Deux workflows sur 22 n'ont pas encore de bloc de permissions explicite",
-    'Memory-Cortex est en développement',
+    'Memory-Cortex est en production pour mon usage personnel',
     "non vérifiables de l'extérieur",
   ]) {
     assert.ok(limites.includes(phrase), `limite manquante : ${phrase}`);

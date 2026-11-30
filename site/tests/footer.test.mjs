@@ -1,8 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readSite, FORBIDDEN } from './helpers.mjs';
-
-const texte = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+import { readSite, FORBIDDEN, texte } from './helpers.mjs';
 
 const ROLE =
   "Aujourd'hui, je pose les fondations de la gouvernance de l'IA en développement logiciel : un cadre clair pour que les équipes l'adoptent et expérimentent en confiance.";
@@ -19,6 +17,12 @@ test('projets', () => {
   assert.match(s, /Memory-Cortex/);
   assert.match(s, /href="https:\/\/github\.com\/Marogold\/portfolio\/blob\/main\/projects\/brewno\/README\.md"/);
   assert.match(s, /href="https:\/\/github\.com\/Marogold\/portfolio\/blob\/main\/projects\/memory-cortex\/README\.md"/);
+});
+
+test('Memory-Cortex : en production, usage personnel', () => {
+  const s = texte(section('projets'));
+  assert.match(s, /Memory-Cortex Mémoire projet pour le travail assisté par agents\. En production, usage personnel : utilisé sur deux projets\./);
+  assert.ok(!/Memory-Cortex est en développement/i.test(readSite()), 'ancien statut encore présent');
 });
 
 test('rôle verbatim, sans autre phrase sur l\'employeur', () => {

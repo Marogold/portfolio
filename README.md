@@ -46,7 +46,7 @@ Grand Montréal en hybride, ou télétravail.
 | Projet | En une phrase | Statut | Fiche |
 |---|---|---|---|
 | [Brewno](#brewno) *(anciennement BrewMaster Pro)* | Assistant IA pour brasseurs : le modèle propose, l'application décide | En production, usage personnel | [Dossier](projects/brewno/README.md) |
-| [Memory-Cortex](#memory-cortex) | Mémoire projet pour le travail assisté par agents | Utilisé sur deux projets | [Dossier](projects/memory-cortex/README.md) |
+| [Memory-Cortex](#memory-cortex) | Mémoire projet pour le travail assisté par agents | En production, usage personnel | [Dossier](projects/memory-cortex/README.md) |
 
 ---
 
@@ -138,7 +138,7 @@ Chacune est détaillée (contexte, options écartées, limite assumée) dans
 
 | | |
 |---|---|
-| **Statut** | Utilisé sur deux de mes projets ; 96 tests passent (relevé du 2026-11-17). La direction (réduire le couplage du contexte projet aux outils et aux agents) n'est pas revendiquée comme livrée. |
+| **Statut** | En production, usage personnel, sur deux de mes projets ; 96 tests passent (relevé du 2026-11-17). |
 | **Principe** | Le Markdown versionné dans Git fait foi ; l'index de rappel en est dérivé, jetable et reconstructible. |
 | **Dossier complet** | [Fiche projet](projects/memory-cortex/README.md) |
 
@@ -179,7 +179,7 @@ pas dans l'index : ce qu'ils retiennent passe par une revue en diff.
 > **Limites assumées.**
 > Brewno n'a pas encore d'utilisateurs externes. Le SAST est informatif et non bloquant.
 > Deux workflows sur 22 n'ont pas encore de bloc de permissions explicite.
-> Memory-Cortex est en développement.
+> Memory-Cortex est en production pour mon usage personnel.
 > Le code étant privé, les chiffres ci-dessus sont des relevés de l'auteur, datés et produits par
 > script, mais non vérifiables de l'extérieur.
 

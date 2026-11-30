@@ -1,6 +1,6 @@
 # Memory-Cortex
 
-Couche de mémoire projet pour le travail assisté par agents. Utilisée sur deux de mes projets.
+Couche de mémoire projet pour le travail assisté par agents. En production pour mon usage personnel, sur deux de mes projets.
 
 ← [Retour au portfolio](../../README.md)
 
