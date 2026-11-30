@@ -5,7 +5,7 @@ import { readSite, FORBIDDEN } from './helpers.mjs';
 const texte = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
 const ROLE =
-  "Aujourd'hui, dans un grand groupe financier, je contribue à poser les fondations de la gouvernance de l'IA en développement logiciel : un cadre clair pour que les équipes l'adoptent et expérimentent en confiance.";
+  "Aujourd'hui, je pose les fondations de la gouvernance de l'IA en développement logiciel : un cadre clair pour que les équipes l'adoptent et expérimentent en confiance.";
 
 function section(id) {
   const m = readSite().match(new RegExp(`<section id="${id}"[\\s\\S]*?</section>`));

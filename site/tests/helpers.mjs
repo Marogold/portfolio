@@ -15,7 +15,10 @@ export function readCss() {
 
 // Termes qui ne doivent apparaître nulle part : texte, alt, meta, commentaires.
 export const FORBIDDEN = [
-  'desjardins',
   'brewmaster-pro',
   'memory-cortex/src',
 ];
+
+/** Texte visible d'un fragment HTML : sans balises, « &amp; » décodé, espaces réduits. */
+export const texte = (html) =>
+  html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();

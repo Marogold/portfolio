@@ -1,11 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readSite, readCss } from './helpers.mjs';
+import { readSite, readCss, texte } from './helpers.mjs';
 
-const FIL_CONDUCTEUR =
-  "Des garde-fous qui rendent l'expérimentation sûre. Chez Brewno, l'IA propose et l'application décide, donc je peux la laisser agir vite sans risquer mes données. À plus grande échelle, le principe est le même : un périmètre clair et des protections explicites, donc les équipes osent essayer.";
-
-const texte = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const SOUS_TITRE = "Gouvernance qualité et AQ assistée par l'IA";
+const PRINCIPE =
+  "Des garde-fous qui rendent l'expérimentation sûre. Un périmètre clair et des protections explicites, pour que les équipes osent essayer.";
+const INTRO_SCHEMA =
+  "Exemple, Brewno : l'IA propose et l'application décide, donc je peux la laisser agir vite sans risquer mes données.";
 
 function niveaux() {
   const m = readSite().match(/<ol class="schema">([\s\S]*?)<\/ol>/);
@@ -13,14 +14,38 @@ function niveaux() {
   return [...m[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((x) => texte(x[1]));
 }
 
-test('h1', () => {
+test('h1 = titre LinkedIn', () => {
   const m = readSite().match(/<h1>([\s\S]*?)<\/h1>/);
   assert.ok(m, '<h1> introuvable');
-  assert.ok(texte(m[1]).includes("Des garde-fous qui rendent l'expérimentation sûre"));
+  assert.equal(texte(m[1]), 'Leader qualité logicielle & IA appliquée');
 });
 
-test('fil conducteur verbatim', () => {
-  assert.ok(texte(readSite()).includes(FIL_CONDUCTEUR));
+test('sous-titre et principe verbatim', () => {
+  const t = texte(readSite());
+  assert.ok(t.includes(SOUS_TITRE));
+  assert.ok(t.includes(PRINCIPE));
+});
+
+test("l'en-tête ne parle pas de Brewno", () => {
+  const m = readSite().match(/<header>[\s\S]*?<\/header>/);
+  assert.ok(m, '<header> introuvable');
+  assert.ok(!/Brewno/i.test(m[0]));
+});
+
+test('ordre des sections', () => {
+  const html = readSite();
+  const marqueurs = ['id="capacites"', 'class="schema-bloc"', 'id="preuves"', 'id="limites"', 'id="projets"', 'id="role"', '<footer'];
+  const positions = marqueurs.map((m) => html.indexOf(m));
+  positions.forEach((p, i) => assert.ok(p >= 0, `marqueur absent : ${marqueurs[i]}`));
+  for (let i = 1; i < positions.length; i++) {
+    assert.ok(positions[i - 1] < positions[i], `${marqueurs[i - 1]} doit précéder ${marqueurs[i]}`);
+  }
+});
+
+test('Brewno présenté comme exemple sous la preuve', () => {
+  const m = readSite().match(/<section class="schema-bloc"[\s\S]*?<\/section>/);
+  assert.ok(m, 'section du schéma introuvable');
+  assert.ok(texte(m[0]).includes(INTRO_SCHEMA));
 });
 
 test('schéma à trois niveaux', () => {

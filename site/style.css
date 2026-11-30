@@ -35,14 +35,30 @@ main {
   font-weight: 600;
 }
 
+.sous-titre {
+  margin: 0 0 var(--espace);
+  color: var(--couleur-accent);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.principe {
+  margin: 0;
+}
+
+#capacites ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+#capacites li {
+  margin-block: 0.6rem;
+}
+
 h1 {
   margin-block: var(--espace);
   font-size: 2rem;
   line-height: 1.2;
-}
-
-.fil {
-  margin: 0;
 }
 
 .etape {
