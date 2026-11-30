@@ -51,3 +51,9 @@ test('aperçu de partage', () => {
     }
   }
 });
+
+test('lien vers la version détaillée : « le portfolio complet »', () => {
+  const html = readSite();
+  assert.match(html, /<a href="https:\/\/github\.com\/Marogold\/portfolio">Version détaillée : le portfolio complet<\/a>/);
+  assert.ok(!/dépôt complet/.test(html), 'ancien libellé encore présent');
+});
