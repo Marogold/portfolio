@@ -68,3 +68,19 @@ test('barres de niveau : trois cases dessinées par ombres autour d\'un point (l
   assert.match(c, /\.schema li::after\s*\{[^}]*0 0 0 0\.35rem var\(--couleur-vide\),\s*1rem 0 0 0\.35rem var\(--couleur-vide\),\s*2rem 0 0 0\.35rem var\(--couleur-vide\)/);
   assert.match(c, /\.schema li::before,\s*\.schema li::after\s*\{[^}]*width:\s*0;[^}]*height:\s*0/);
 });
+
+test('curseur ▶ : accroché au bord gauche du lien avec une marge, centré en hauteur (ne colle pas les contours)', () => {
+  const bloc = css().match(/a:hover::before,\s*a:focus-visible::before\s*\{[^}]*\}/)[0];
+  assert.match(bloc, /right:\s*100%/);
+  assert.match(bloc, /margin-right:\s*0\.[2-9]\d*rem/);
+  assert.match(bloc, /top:\s*50%/);
+  assert.match(bloc, /transform:\s*translateY\(-50%\)/);
+  assert.ok(!/left:\s*-/.test(bloc), 'ancien décalage à gauche encore présent');
+});
+
+test('cartes : marge intérieure gauche >= 1.4rem pour loger le curseur ▶ sans toucher le contour', () => {
+  const art = css().match(/\narticle\s*\{[^}]*\}/)[0];
+  const m = art.match(/padding:\s*var\(--espace\)\s+var\(--espace\)\s+var\(--espace\)\s+([\d.]+)rem/);
+  assert.ok(m, 'padding gauche explicite attendu');
+  assert.ok(parseFloat(m[1]) >= 1.4, `marge gauche ${m[1]}rem trop faible`);
+});

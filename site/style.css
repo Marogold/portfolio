@@ -130,7 +130,7 @@ h3 {
 
 article {
   margin-block: var(--espace);
-  padding: var(--espace);
+  padding: var(--espace) var(--espace) var(--espace) 1.6rem;
   background: var(--couleur-panneau);
   border: 0.2rem solid var(--couleur-texte);
   border-radius: 0;
@@ -235,9 +235,12 @@ a:hover::before,
 a:focus-visible::before {
   content: "\25B6\FE0E";
   position: absolute;
-  left: -1.2em;
+  right: 100%;
+  top: 50%;
+  margin-right: 0.2rem;
+  transform: translateY(-50%);
   color: var(--couleur-texte);
-  font-size: 0.8em;
+  font-size: 0.7em;
   animation: clignote 0.4s steps(1, end) 3;
 }
 
