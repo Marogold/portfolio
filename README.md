@@ -1,4 +1,4 @@
-# Pascal Gauthier — Leader en qualité logicielle
+# Pascal Gauthier — Leader qualité logicielle & IA appliquée | Gouvernance qualité et AQ assistée par l’IA
 
 **Prévenir plutôt que guérir : la qualité se construit à chaque étape, avec tous les acteurs.**
 *Aujourd'hui, avec l'IA : je conçois, je spécifie et je vérifie, y compris le travail des agents.*
