@@ -158,13 +158,15 @@ export function brancher(doc) {
   const pleinEcranPossible =
     Boolean(doc.fullscreenEnabled) && fenetre.matchMedia('(pointer: coarse)').matches;
   select.addEventListener('click', () => {
+    let message = 'Retour en haut'; // annoncé aux lecteurs d'écran seulement (zone cachée)
     if (pleinEcranPossible && !pleinEcranTente && !doc.fullscreenElement) {
       pleinEcranTente = true;
       doc.documentElement.requestFullscreen().catch(() => {});
+      message = 'Plein écran, retour en haut';
     }
     moteur.select();
     synchroStart();
-    dire('Retour en haut');
+    dire(message);
   });
   bouton('a').addEventListener('click', () => {
     dire(`Vitesse ${moteur.plusVite() + 1} sur ${VITESSES.length}`);
