@@ -72,8 +72,9 @@ export function brancher(doc) {
   const etat = doc.getElementById('etat');
   if (!ecran) return;
   const fenetre = doc.defaultView;
-  const reduireMouvement = fenetre.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const moteur = creerMoteur({ ecran, reduireMouvement });
+  // Tout défilement est lancé par le lecteur et s'arrête à son moindre geste : on ne désactive
+  // pas Start/A/B sous « réduire les animations » (ils auraient l'air cassés).
+  const moteur = creerMoteur({ ecran, reduireMouvement: false });
   const bouton = (nom) => doc.querySelector(`[data-commande="${nom}"]`);
   const start = bouton('start');
   let tenu = false;
@@ -109,7 +110,6 @@ export function brancher(doc) {
 
   for (const b of doc.querySelectorAll('[data-commande]')) {
     const nom = b.dataset.commande;
-    if (reduireMouvement && ['start', 'a', 'b'].includes(nom)) continue;
     b.disabled = false;
   }
 
@@ -136,7 +136,7 @@ export function brancher(doc) {
   start.addEventListener('click', () => {
     const marche = moteur.basculerStart();
     synchroStart();
-    dire(marche ? 'Défilement en cours' : 'Défilement en pause');
+    dire(marche ? 'Défilement en cours' : estALaFin(ecran) ? 'Fin du portfolio : Select pour remonter' : 'Défilement en pause');
     if (marche) lancer();
   });
   bouton('select').addEventListener('click', () => {
