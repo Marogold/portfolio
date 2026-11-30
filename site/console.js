@@ -65,3 +65,99 @@ export function creerMoteur({ ecran, reduireMouvement }) {
     etat: () => ({ auto, index }),
   };
 }
+
+// Colle au DOM : seule partie qui touche au document. Sans script, les boutons restent désactivés.
+export function brancher(doc) {
+  const ecran = doc.getElementById('ecran');
+  const etat = doc.getElementById('etat');
+  if (!ecran) return;
+  const fenetre = doc.defaultView;
+  const reduireMouvement = fenetre.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const moteur = creerMoteur({ ecran, reduireMouvement });
+  const bouton = (nom) => doc.querySelector(`[data-commande="${nom}"]`);
+  const start = bouton('start');
+  let tenu = false;
+  let boucle = 0;
+  let dernier = 0;
+
+  const dire = (texte) => {
+    etat.textContent = texte;
+  };
+  const synchroStart = () => start.setAttribute('aria-pressed', String(moteur.etat().auto));
+
+  const pas = (maintenant) => {
+    moteur.avancer(maintenant - dernier);
+    dernier = maintenant;
+    if (moteur.etat().auto || tenu) {
+      boucle = fenetre.requestAnimationFrame(pas);
+      return;
+    }
+    boucle = 0;
+    synchroStart();
+    if (estALaFin(ecran)) dire('Fin du portfolio');
+  };
+  const lancer = () => {
+    if (boucle) return;
+    dernier = fenetre.performance.now();
+    boucle = fenetre.requestAnimationFrame(pas);
+  };
+  const interrompre = () => {
+    moteur.interrompre();
+    tenu = false;
+    synchroStart();
+  };
+
+  for (const b of doc.querySelectorAll('[data-commande]')) {
+    const nom = b.dataset.commande;
+    if (reduireMouvement && ['start', 'a', 'b'].includes(nom)) continue;
+    b.disabled = false;
+  }
+
+  for (const [nom, sens] of [['haut', -1], ['bas', 1]]) {
+    const b = bouton(nom);
+    b.addEventListener('pointerdown', (e) => {
+      b.setPointerCapture?.(e.pointerId);
+      tenu = true;
+      moteur.maintenir(sens);
+      synchroStart();
+      lancer();
+    });
+    const fin = () => {
+      tenu = false;
+      moteur.relacher();
+    };
+    b.addEventListener('pointerup', fin);
+    b.addEventListener('pointercancel', fin);
+    b.addEventListener('click', (e) => {
+      if (e.detail === 0) ecran.scrollTop += sens * PAS_CLAVIER; // clavier : un pas
+    });
+  }
+
+  start.addEventListener('click', () => {
+    const marche = moteur.basculerStart();
+    synchroStart();
+    dire(marche ? 'Défilement en cours' : 'Défilement en pause');
+    if (marche) lancer();
+  });
+  bouton('select').addEventListener('click', () => {
+    moteur.select();
+    synchroStart();
+    dire('Retour en haut');
+  });
+  bouton('a').addEventListener('click', () => {
+    dire(`Vitesse ${moteur.plusVite() + 1} sur ${VITESSES.length}`);
+  });
+  bouton('b').addEventListener('click', () => {
+    dire(`Vitesse ${moteur.moinsVite() + 1} sur ${VITESSES.length}`);
+  });
+
+  // Toute intervention du lecteur sur l'écran arrête le défilement automatique.
+  for (const type of ['wheel', 'touchstart', 'pointerdown']) {
+    ecran.addEventListener(type, interrompre, { passive: true });
+  }
+  ecran.addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) interrompre();
+  });
+}
+
+if (typeof document !== 'undefined') brancher(document);
