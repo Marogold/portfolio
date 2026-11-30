@@ -152,10 +152,22 @@ export function brancher(doc) {
     dire(marche ? 'Défilement en cours' : estALaFin(ecran) ? 'Fin du portfolio : Select pour remonter' : 'Défilement en pause');
     if (marche) lancer();
   });
-  bouton('select').addEventListener('click', () => {
+  // Téléphone (pointeur tactile) avec plein écran possible : le premier Select y passe aussi.
+  let pleinEcranTente = false;
+  const select = bouton('select');
+  const pleinEcranPossible =
+    Boolean(doc.fullscreenEnabled) && fenetre.matchMedia('(pointer: coarse)').matches;
+  if (pleinEcranPossible) select.setAttribute('aria-label', 'Select : plein écran et retour en haut');
+  select.addEventListener('click', () => {
+    let message = 'Retour en haut';
+    if (pleinEcranPossible && !pleinEcranTente && !doc.fullscreenElement) {
+      pleinEcranTente = true;
+      doc.documentElement.requestFullscreen().catch(() => {});
+      message = 'Plein écran, retour en haut';
+    }
     moteur.select();
     synchroStart();
-    dire('Retour en haut');
+    dire(message);
   });
   bouton('a').addEventListener('click', () => {
     dire(`Vitesse ${moteur.plusVite() + 1} sur ${VITESSES.length}`);
