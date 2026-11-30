@@ -3,6 +3,8 @@
 **Prévenir plutôt que guérir : la qualité se construit à chaque étape, avec tous les acteurs.**
 *Aujourd'hui, avec l'IA : je conçois, je spécifie et je vérifie, y compris le travail des agents.*
 
+**Version courte en ligne : [marogold.github.io/portfolio](https://marogold.github.io/portfolio/)**
+
 Plus de 25 ans en assurance qualité et en leadership (Ubisoft, Warner Bros Games, un grand groupe
 financier). Plus récemment, je travaille à l'adoption de l'IA en développement logiciel : créer les
 conditions techniques, méthodologiques et humaines pour en faire des pratiques concrètes, maîtrisées
