@@ -17,6 +17,17 @@ export function creerMoteur({ ecran, reduireMouvement }) {
   let auto = false;
   let index = INDEX_DEPART;
   let sens = 0;
+  // Le navigateur arrondit scrollTop à l'entier : on garde la position exacte nous-mêmes
+  // et on ne la relit que si le lecteur a déplacé l'écran.
+  let position = 0;
+  let ecrit = 0;
+
+  const deplacer = (delta) => {
+    if (Math.abs(ecran.scrollTop - ecrit) > 1.5) position = ecran.scrollTop;
+    position = borner(position + delta, 0, defilementMax(ecran));
+    ecran.scrollTop = position;
+    ecrit = ecran.scrollTop;
+  };
 
   const changerVitesse = (pas) => {
     if (reduireMouvement) return index;
@@ -52,13 +63,15 @@ export function creerMoteur({ ecran, reduireMouvement }) {
       auto = false;
       sens = 0;
       ecran.scrollTop = 0;
+      position = 0;
+      ecrit = ecran.scrollTop;
     },
     avancer(dtMs) {
       const secondes = dtMs / 1000;
       if (sens !== 0) {
-        ecran.scrollTop = borner(ecran.scrollTop + sens * VITESSE_FLECHE * secondes, 0, defilementMax(ecran));
+        deplacer(sens * VITESSE_FLECHE * secondes);
       } else if (auto) {
-        ecran.scrollTop = borner(ecran.scrollTop + VITESSES[index] * secondes, 0, defilementMax(ecran));
+        deplacer(VITESSES[index] * secondes);
         if (estALaFin(ecran)) auto = false;
       }
     },
