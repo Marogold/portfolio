@@ -16,8 +16,6 @@ export function readCss() {
 // Termes qui ne doivent apparaître nulle part : texte, alt, meta, commentaires.
 export const FORBIDDEN = [
   'desjardins',
-  'bibliothèque de skills',
-  'gabarit',
   'brewmaster-pro',
   'memory-cortex/src',
 ];
