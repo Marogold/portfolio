@@ -244,6 +244,11 @@ a:focus-visible::before {
   animation: clignote 0.4s steps(1, end) 3;
 }
 
+footer a:hover::before,
+footer a:focus-visible::before {
+  content: none;
+}
+
 .schema li::before,
 .schema li::after {
   content: "";

@@ -84,3 +84,8 @@ test('cartes : marge intérieure gauche >= 1.4rem pour loger le curseur ▶ sans
   assert.ok(m, 'padding gauche explicite attendu');
   assert.ok(parseFloat(m[1]) >= 1.4, `marge gauche ${m[1]}rem trop faible`);
 });
+
+test('pied de page : pas de curseur ▶ sur les liens côte à côte (il masquerait le lien voisin)', () => {
+  const c = css();
+  assert.match(c, /footer a:hover::before,\s*footer a:focus-visible::before\s*\{[^}]*content:\s*none/);
+});
