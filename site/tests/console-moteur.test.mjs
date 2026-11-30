@@ -130,3 +130,31 @@ test('mouvement réduit : Start, A et B sans effet, Select fonctionne', () => {
   m.select();
   assert.equal(ecran.scrollTop, 0);
 });
+
+// Un vrai navigateur arrondit scrollTop à l'entier : un pas de 0,5 px par image se perdrait.
+const fauxArrondi = (o = {}) => {
+  let haut = 0;
+  return {
+    get scrollTop() { return haut; },
+    set scrollTop(v) { haut = Math.floor(v); },
+    clientHeight: 300,
+    scrollHeight: 1000,
+    ...o,
+  };
+};
+
+test('Start à 30 px/s avance malgré l\'arrondi de scrollTop à 60 images par seconde', () => {
+  const { ecran, m } = moteur(fauxArrondi());
+  m.basculerStart();
+  for (let i = 0; i < 120; i++) m.avancer(1000 / 60); // 2 s
+  assert.ok(ecran.scrollTop >= 55, `scrollTop = ${ecran.scrollTop}`);
+});
+
+test('après un défilement du lecteur, le moteur repart de la position réelle', () => {
+  const { ecran, m } = moteur(fauxArrondi());
+  m.basculerStart();
+  for (let i = 0; i < 60; i++) m.avancer(1000 / 60);
+  ecran.scrollTop = 400; // le lecteur a déplacé l'écran lui-même
+  m.avancer(1000 / 60);
+  assert.ok(ecran.scrollTop >= 400 && ecran.scrollTop <= 401, `scrollTop = ${ecran.scrollTop}`);
+});
