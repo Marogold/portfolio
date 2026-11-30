@@ -1,0 +1,384 @@
+/* Thème : modifier uniquement ce bloc pour changer l'apparence du site. */
+:root {
+  --couleur-fond: #cfe0a2;
+  --couleur-panneau: #e3efc2;
+  --couleur-texte: #0f380f;
+  --couleur-discret: #306230;
+  --couleur-accent: #306230;
+  --couleur-vide: #b4c98a;
+  --police-texte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --police-pixel: "Bitcount", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  --espace: 1rem;
+  --largeur-texte: 44rem;
+}
+
+@font-face {
+  font-family: "Bitcount";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/bitcount-700.woff2") format("woff2");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-family: var(--police-texte);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+header,
+main {
+  max-width: var(--largeur-texte);
+  margin-inline: auto;
+  padding: var(--espace);
+}
+
+.nom {
+  margin: 0;
+  color: var(--couleur-discret);
+  font-weight: 600;
+}
+
+.sous-titre {
+  margin: 0 0 var(--espace);
+  color: var(--couleur-accent);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.principe {
+  margin: 0;
+}
+
+#capacites ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+#capacites li {
+  margin-block: 0.6rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-pixel);
+  font-weight: 700;
+  word-spacing: 0.12em;
+}
+
+h1 {
+  margin-block: var(--espace);
+  font-size: 2.3rem;
+  line-height: 1.15;
+  text-wrap: balance;
+  animation: descente 0.7s steps(7, end) 1;
+}
+
+.etape {
+  margin-block: var(--espace);
+  color: var(--couleur-discret);
+}
+
+.schema {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.schema li {
+  position: relative;
+  margin-block: 0.5rem;
+  padding: 0.6rem 4.1rem 0.6rem var(--espace);
+  background: var(--couleur-panneau);
+  border-radius: 0;
+  border-left: 0.35rem solid var(--couleur-accent);
+}
+
+.schema li:nth-child(1) {
+  border-left-width: 0.2rem;
+}
+
+.schema li:nth-child(2) {
+  border-left-style: dashed;
+}
+
+.schema li:nth-child(3) {
+  border-left-width: 0.6rem;
+  border-left-style: double;
+}
+
+h2 {
+  margin-block: calc(var(--espace) * 2.5) var(--espace);
+  font-size: 1.8rem;
+  line-height: 1.25;
+}
+
+h3 {
+  margin-block: 0 0.4rem;
+  font-size: 1.45rem;
+}
+
+article {
+  margin-block: var(--espace);
+  padding: var(--espace) var(--espace) var(--espace) 1.6rem;
+  background: var(--couleur-panneau);
+  border: 0.2rem solid var(--couleur-texte);
+  border-radius: 0;
+  box-shadow: 0.35rem 0.35rem 0 var(--couleur-accent);
+  transition: transform 0.16s steps(2, end), box-shadow 0.16s steps(2, end);
+}
+
+article p {
+  margin-block: 0.4rem;
+}
+
+.note {
+  color: var(--couleur-discret);
+  font-size: 1rem;
+}
+
+a {
+  position: relative;
+  color: var(--couleur-accent);
+}
+
+a:focus-visible {
+  outline: 0.2rem solid var(--couleur-accent);
+  outline-offset: 0.15rem;
+}
+
+#limites ul {
+  padding-left: 1.25rem;
+}
+
+footer {
+  max-width: var(--largeur-texte);
+  margin-inline: auto;
+  padding: var(--espace);
+  color: var(--couleur-discret);
+}
+
+/* Animations Game Boy : mouvements par pas, jamais en boucle. */
+@keyframes descente {
+  from {
+    transform: translateY(-0.9rem);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes clignote {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes allumer-1 {
+  0% {
+    box-shadow: none;
+  }
+  100% {
+    box-shadow: 0 0 0 0.35rem var(--couleur-accent);
+  }
+}
+
+@keyframes allumer-2 {
+  0% {
+    box-shadow: none;
+  }
+  50% {
+    box-shadow: 0 0 0 0.35rem var(--couleur-accent);
+  }
+  100% {
+    box-shadow: 0 0 0 0.35rem var(--couleur-accent), 1rem 0 0 0.35rem var(--couleur-accent);
+  }
+}
+
+@keyframes allumer-3 {
+  0% {
+    box-shadow: none;
+  }
+  34% {
+    box-shadow: 0 0 0 0.35rem var(--couleur-accent);
+  }
+  67% {
+    box-shadow: 0 0 0 0.35rem var(--couleur-accent), 1rem 0 0 0.35rem var(--couleur-accent);
+  }
+  100% {
+    box-shadow: 0 0 0 0.35rem var(--couleur-accent), 1rem 0 0 0.35rem var(--couleur-accent),
+      2rem 0 0 0.35rem var(--couleur-accent);
+  }
+}
+
+article:hover,
+article:focus-within {
+  transform: translate(0.35rem, 0.35rem);
+  box-shadow: 0 0 0 var(--couleur-accent);
+}
+
+a:hover::before,
+a:focus-visible::before {
+  content: "\25B6\FE0E";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  margin-right: 0.2rem;
+  transform: translateY(-50%);
+  color: var(--couleur-texte);
+  font-size: 0.7em;
+  animation: clignote 0.4s steps(1, end) 3;
+}
+
+footer a:hover::before,
+footer a:focus-visible::before {
+  content: none;
+}
+
+.schema li::before,
+.schema li::after {
+  content: "";
+  position: absolute;
+  left: calc(100% - 3.15rem);
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+
+.schema li::after {
+  box-shadow: 0 0 0 0.35rem var(--couleur-vide), 1rem 0 0 0.35rem var(--couleur-vide),
+    2rem 0 0 0.35rem var(--couleur-vide);
+}
+
+.schema li::before {
+  z-index: 1;
+}
+
+.schema li:nth-child(1)::before {
+  box-shadow: 0 0 0 0.35rem var(--couleur-accent);
+}
+
+.schema li:nth-child(2)::before {
+  box-shadow: 0 0 0 0.35rem var(--couleur-accent), 1rem 0 0 0.35rem var(--couleur-accent);
+}
+
+.schema li:nth-child(3)::before {
+  box-shadow: 0 0 0 0.35rem var(--couleur-accent), 1rem 0 0 0.35rem var(--couleur-accent),
+    2rem 0 0 0.35rem var(--couleur-accent);
+}
+
+.schema li:nth-child(1):hover::before {
+  animation: allumer-1 0.45s steps(1, end) 1;
+}
+
+.schema li:nth-child(2):hover::before {
+  animation: allumer-2 0.6s steps(1, end) 1;
+}
+
+.schema li:nth-child(3):hover::before {
+  animation: allumer-3 0.9s steps(1, end) 1;
+}
+
+/* Bande « Hors clavier » : sprites en deux images, qui bougent au survol. */
+.sprites {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: var(--espace);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sprites li {
+  padding: 0.7rem 0.3rem;
+  background: var(--couleur-panneau);
+  border: 0.2rem solid var(--couleur-texte);
+  border-radius: 0;
+  box-shadow: 0.25rem 0.25rem 0 var(--couleur-accent);
+  text-align: center;
+  font-size: 0.95rem;
+  transition: transform 0.16s steps(2, end), box-shadow 0.16s steps(2, end);
+}
+
+.sprites li:hover {
+  transform: translate(0.25rem, 0.25rem);
+  box-shadow: 0 0 0 var(--couleur-accent);
+}
+
+.sprites svg {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 0.3rem;
+}
+
+.c1 {
+  fill: var(--couleur-texte);
+}
+
+.c2 {
+  fill: var(--couleur-accent);
+}
+
+.c3 {
+  fill: var(--couleur-vide);
+}
+
+.f2 {
+  opacity: 0;
+}
+
+@keyframes bascule-1 {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes bascule-2 {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.sprites li:hover .f1 {
+  animation: bascule-1 0.5s steps(1, end) 3;
+}
+
+.sprites li:hover .f2 {
+  animation: bascule-2 0.5s steps(1, end) 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
