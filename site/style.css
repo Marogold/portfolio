@@ -293,6 +293,87 @@ footer a:focus-visible::before {
   animation: allumer-3 0.9s steps(1, end) 1;
 }
 
+/* Bande « Hors clavier » : sprites en deux images, qui bougent au survol. */
+.sprites {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: var(--espace);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sprites li {
+  padding: 0.7rem 0.3rem;
+  background: var(--couleur-panneau);
+  border: 0.2rem solid var(--couleur-texte);
+  border-radius: 0;
+  box-shadow: 0.25rem 0.25rem 0 var(--couleur-accent);
+  text-align: center;
+  font-size: 0.95rem;
+  transition: transform 0.16s steps(2, end), box-shadow 0.16s steps(2, end);
+}
+
+.sprites li:hover {
+  transform: translate(0.25rem, 0.25rem);
+  box-shadow: 0 0 0 var(--couleur-accent);
+}
+
+.sprites svg {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 0.3rem;
+}
+
+.c1 {
+  fill: var(--couleur-texte);
+}
+
+.c2 {
+  fill: var(--couleur-accent);
+}
+
+.c3 {
+  fill: var(--couleur-vide);
+}
+
+.f2 {
+  opacity: 0;
+}
+
+@keyframes bascule-1 {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes bascule-2 {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.sprites li:hover .f1 {
+  animation: bascule-1 0.5s steps(1, end) 3;
+}
+
+.sprites li:hover .f2 {
+  animation: bascule-2 0.5s steps(1, end) 3;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
