@@ -574,6 +574,11 @@ footer a:focus-visible::before {
 
 /* Console debout : ordinateur, fenêtre assez grande. */
 @media (min-width: 721px) and (min-height: 561px) {
+  /* La console grandit avec la hauteur de la fenêtre (tout est en rem). */
+  html {
+    font-size: clamp(16px, 2.05vh, 30px);
+  }
+
   .console {
     display: flex;
     align-items: center;
