@@ -705,6 +705,7 @@ footer a:focus-visible::before {
     grid-row: 2;
     align-self: end;
     justify-self: center;
+    margin-bottom: 1.25rem;
   }
 }
 
