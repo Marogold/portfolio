@@ -17,7 +17,7 @@
 - Le CSS commence par l'unique bloc `:root` ; toute couleur de la console y est une variable `--console-*` ; aucune couleur littérale ailleurs.
 - Aucun `border-radius` non nul, aucun dégradé, aucun flou : formes arrondies = `clip-path: polygon` en escalier.
 - Polices : Bitcount pour les titres (déjà en place), police système pour le texte ; aucune ressource externe.
-- Dispositions : debout `(min-width: 721px) and (min-height: 561px)` ; couchée `(orientation: landscape) and (min-width: 600px) and (min-height: 341px) and (max-height: 560px)` ; sinon sans console (cadre sombre, bandeau « PORTFOLIO », page verte qui défile normalement).
+- Dispositions : debout `(min-width: 721px) and (min-height: 561px)` ; couchée `(orientation: landscape) and (min-width: 600px) and (min-height: 240px) and (max-height: 560px)` ; sinon sans console (cadre sombre, bandeau « PORTFOLIO », page verte qui défile normalement).
 - Vitesses de défilement automatique : `[13, 20, 30, 45, 68, 101]` px/s, départ à l'index 2 ; flèches en continu à 320 px/s ; pas clavier de 80 px.
 - Zones tactiles des commandes : au moins 44 px ; hauteurs en `dvh` ; marges de sécurité `env(safe-area-inset-*)`.
 - Mouvement réduit : Start, A et B désactivés ; les sauts sont instantanés.
