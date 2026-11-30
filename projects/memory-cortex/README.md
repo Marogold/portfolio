@@ -49,10 +49,24 @@ sont des relevés de l'auteur, non vérifiables de l'extérieur.*
   consigné dans la documentation interne ; je ne l'ai pas rejoué, je ne le reprends donc pas ici.
 - **Usage à l'échelle.** Deux projets, un seul utilisateur : moi.
 
+## Mise à jour du 2026-11-29
+
+*Relevé de l'auteur sur le dépôt privé, non vérifiable de l'extérieur.*
+
+| Fonction | Comment c'est vérifié |
+|---|---|
+| **Mémoire commune à quatre outils** (Claude Code, OpenCode, Copilot, Antigravity) : Markdown versionné dans Git, un contrat unique, des commandes d'agent générées à l'identique pour chacun | Génération et câblage rejoués pour les quatre le 2026-11-29 ; `memory:check` vert |
+| Suite de tests de l'outillage : **101 tests, 0 échec** | `npm run check`, rejoué le 2026-11-29 |
+| Lecture et écriture de la mémoire **en direct sur trois outils** : Claude Code, OpenCode, Antigravity | Exécution directe le 2026-11-29 (serveur MCP connecté, trois outils exposés) |
+
+À vérifier : Copilot est câblé, mais je ne l'ai pas encore exercé en direct (quota épuisé).
+Je ne qualifie donc pas les quatre outils d'interchangeables.
+
 ## Direction
 
-Réduire le couplage du contexte projet aux outils et aux agents. Cette direction n'est **pas**
-revendiquée comme livrée.
+Réduire le couplage du contexte projet aux outils et aux agents. Cette direction est livrée
+(voir « Mise à jour du 2026-11-29 ») : la mémoire est commune à quatre outils, vérifiée en direct
+sur trois d'entre eux. Le quatrième, Copilot, reste à vérifier en direct.
 
 ## Voir aussi
 
