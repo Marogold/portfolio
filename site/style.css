@@ -5,6 +5,7 @@
   --couleur-texte: #0f380f;
   --couleur-discret: #306230;
   --couleur-accent: #306230;
+  --couleur-vide: #b4c98a;
   --police-texte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --police-pixel: "Bitcount", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
   --espace: 1rem;
@@ -78,6 +79,7 @@ h1 {
   font-size: 2.3rem;
   line-height: 1.15;
   text-wrap: balance;
+  animation: descente 0.7s steps(7, end) 1;
 }
 
 .etape {
@@ -94,8 +96,9 @@ h1 {
 }
 
 .schema li {
+  position: relative;
   margin-block: 0.5rem;
-  padding: 0.6rem var(--espace);
+  padding: 0.6rem 4.1rem 0.6rem var(--espace);
   background: var(--couleur-panneau);
   border-radius: 0;
   border-left: 0.35rem solid var(--couleur-accent);
@@ -132,6 +135,7 @@ article {
   border: 0.2rem solid var(--couleur-texte);
   border-radius: 0;
   box-shadow: 0.35rem 0.35rem 0 var(--couleur-accent);
+  transition: transform 0.16s steps(2, end), box-shadow 0.16s steps(2, end);
 }
 
 article p {
@@ -144,6 +148,7 @@ article p {
 }
 
 a {
+  position: relative;
   color: var(--couleur-accent);
 }
 
@@ -161,4 +166,130 @@ footer {
   margin-inline: auto;
   padding: var(--espace);
   color: var(--couleur-discret);
+}
+
+/* Animations Game Boy : mouvements par pas, jamais en boucle. */
+@keyframes descente {
+  from {
+    transform: translateY(-0.9rem);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes clignote {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes allumer-1 {
+  0% {
+    box-shadow: none;
+  }
+  100% {
+    box-shadow: 0 0 0 0.35rem var(--couleur-accent);
+  }
+}
+
+@keyframes allumer-2 {
+  0% {
+    box-shadow: none;
+  }
+  50% {
+    box-shadow: 0 0 0 0.35rem var(--couleur-accent);
+  }
+  100% {
+    box-shadow: 0 0 0 0.35rem var(--couleur-accent), 1rem 0 0 0.35rem var(--couleur-accent);
+  }
+}
+
+@keyframes allumer-3 {
+  0% {
+    box-shadow: none;
+  }
+  34% {
+    box-shadow: 0 0 0 0.35rem var(--couleur-accent);
+  }
+  67% {
+    box-shadow: 0 0 0 0.35rem var(--couleur-accent), 1rem 0 0 0.35rem var(--couleur-accent);
+  }
+  100% {
+    box-shadow: 0 0 0 0.35rem var(--couleur-accent), 1rem 0 0 0.35rem var(--couleur-accent),
+      2rem 0 0 0.35rem var(--couleur-accent);
+  }
+}
+
+article:hover,
+article:focus-within {
+  transform: translate(0.35rem, 0.35rem);
+  box-shadow: 0 0 0 var(--couleur-accent);
+}
+
+a:hover::before,
+a:focus-visible::before {
+  content: "\25B6\FE0E";
+  position: absolute;
+  left: -1.2em;
+  color: var(--couleur-texte);
+  font-size: 0.8em;
+  animation: clignote 0.4s steps(1, end) 3;
+}
+
+.schema li::before,
+.schema li::after {
+  content: "";
+  position: absolute;
+  left: calc(100% - 3.15rem);
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+
+.schema li::after {
+  box-shadow: 0 0 0 0.35rem var(--couleur-vide), 1rem 0 0 0.35rem var(--couleur-vide),
+    2rem 0 0 0.35rem var(--couleur-vide);
+}
+
+.schema li::before {
+  z-index: 1;
+}
+
+.schema li:nth-child(1)::before {
+  box-shadow: 0 0 0 0.35rem var(--couleur-accent);
+}
+
+.schema li:nth-child(2)::before {
+  box-shadow: 0 0 0 0.35rem var(--couleur-accent), 1rem 0 0 0.35rem var(--couleur-accent);
+}
+
+.schema li:nth-child(3)::before {
+  box-shadow: 0 0 0 0.35rem var(--couleur-accent), 1rem 0 0 0.35rem var(--couleur-accent),
+    2rem 0 0 0.35rem var(--couleur-accent);
+}
+
+.schema li:nth-child(1):hover::before {
+  animation: allumer-1 0.45s steps(1, end) 1;
+}
+
+.schema li:nth-child(2):hover::before {
+  animation: allumer-2 0.6s steps(1, end) 1;
+}
+
+.schema li:nth-child(3):hover::before {
+  animation: allumer-3 0.9s steps(1, end) 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
