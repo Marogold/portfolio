@@ -157,7 +157,6 @@ export function brancher(doc) {
   const select = bouton('select');
   const pleinEcranPossible =
     Boolean(doc.fullscreenEnabled) && fenetre.matchMedia('(pointer: coarse)').matches;
-  if (pleinEcranPossible) select.setAttribute('aria-label', 'Select : plein écran et retour en haut');
   select.addEventListener('click', () => {
     let message = 'Retour en haut';
     if (pleinEcranPossible && !pleinEcranTente && !doc.fullscreenElement) {
