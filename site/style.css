@@ -6,17 +6,17 @@
   --couleur-discret: #306230;
   --couleur-accent: #306230;
   --police-texte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --police-pixel: "Jersey 10", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  --police-pixel: "Bitcount", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
   --espace: 1rem;
   --largeur-texte: 44rem;
 }
 
 @font-face {
-  font-family: "Jersey 10";
+  font-family: "Bitcount";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
   font-display: swap;
-  src: url("fonts/jersey-10-latin-400.woff2") format("woff2");
+  src: url("fonts/bitcount-700.woff2") format("woff2");
 }
 
 * {
@@ -69,13 +69,15 @@ h1,
 h2,
 h3 {
   font-family: var(--police-pixel);
-  font-weight: 400;
+  font-weight: 700;
+  word-spacing: 0.12em;
 }
 
 h1 {
   margin-block: var(--espace);
-  font-size: 2.6rem;
-  line-height: 1.1;
+  font-size: 2.3rem;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
 .etape {
@@ -114,13 +116,13 @@ h1 {
 
 h2 {
   margin-block: calc(var(--espace) * 2.5) var(--espace);
-  font-size: 2rem;
+  font-size: 1.8rem;
   line-height: 1.25;
 }
 
 h3 {
   margin-block: 0 0.4rem;
-  font-size: 1.6rem;
+  font-size: 1.45rem;
 }
 
 article {
