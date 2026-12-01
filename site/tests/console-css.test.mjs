@@ -52,7 +52,7 @@ test('console : les deux dispositions de console ont leur condition exacte', () 
   const css = readCss();
   assert.ok(css.includes('@media (min-width: 721px) and (min-height: 561px)'), 'disposition debout');
   assert.ok(
-    css.includes('@media (orientation: landscape) and (min-width: 600px) and (min-height: 341px) and (max-height: 560px)'),
+    css.includes('@media (orientation: landscape) and (min-width: 600px) and (min-height: 240px) and (max-height: 560px)'),
     'disposition couchée',
   );
 });

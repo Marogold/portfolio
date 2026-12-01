@@ -643,7 +643,7 @@ footer a:focus-visible::before {
 }
 
 /* Console couchée : téléphone en paysage, ou fenêtre large et basse. */
-@media (orientation: landscape) and (min-width: 600px) and (min-height: 341px) and (max-height: 560px) {
+@media (orientation: landscape) and (min-width: 600px) and (min-height: 240px) and (max-height: 560px) {
   .console {
     display: flex;
     height: 100dvh;
